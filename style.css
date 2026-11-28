@@ -1,0 +1,92 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #3e3838;
+    color: #3d3d3d;
+}
+
+nav {
+    background: #efefef;
+    text-align: center;
+    padding: 15px 0;
+}
+
+nav a {
+    color: #414141;
+    margin: 0 15px;
+}
+
+main {
+    background: #ffffff;
+    border-radius: 20px;
+    margin: 30px 5%;
+    padding: 40px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.perfume-card {
+    background: #e7e6e6;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.perfume-image {
+    background: #ffffff;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3em;
+}
+
+.perfume-image img {
+    max-height: 180px;
+}
+
+.perfume-info {
+    padding: 15px;
+}
+
+.perfume-name {
+    font-weight: bold;
+}
+
+.perfume-brand {
+    color: #727272;
+    margin-bottom: 8px;
+}
+
+.perfume-price {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.view-details {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.filters {
+    margin-bottom: 20px;
+}
+
+footer {
+    background: #d7d7d7;
+    text-align: center;
+    padding: 20px 0;
+}

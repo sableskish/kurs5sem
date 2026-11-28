@@ -3,6 +3,14 @@ class CatalogController extends Controller
 {
     public function index()
     {
-        $this->render('catalog', ['title' => 'Каталог', 'products' => Product::all()]);
+        $categoryId = (int)($_GET['category'] ?? 0);
+        $search = trim($_GET['q'] ?? '');
+        $this->render('catalog', [
+            'title' => 'Каталог',
+            'categories' => Product::categories(),
+            'products' => Product::all($categoryId, $search),
+            'categoryId' => $categoryId,
+            'search' => $search
+        ]);
     }
 }
