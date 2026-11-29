@@ -142,3 +142,36 @@ footer {
     padding: 8px;
     border-bottom: 1px solid #cccccc;
 }
+
+.total {
+    text-align: right;
+    font-size: 1.4em;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.table input[type="number"] {
+    width: 70px;
+}
+
+.spec-card {
+    background: #e7e6e6;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.spec-item {
+    margin-bottom: 10px;
+}
+
+.spec-label {
+    font-weight: bold;
+    color: #727272;
+}
+
+.no-reviews {
+    text-align: center;
+    padding: 30px;
+    color: #888888;
+}

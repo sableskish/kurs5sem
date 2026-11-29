@@ -11,6 +11,8 @@ require __DIR__ . '/../app/controllers/CatalogController.php';
 require __DIR__ . '/../app/controllers/ProductController.php';
 require __DIR__ . '/../app/controllers/CartController.php';
 require __DIR__ . '/../app/controllers/AuthController.php';
+require __DIR__ . '/../app/controllers/OrderController.php';
+require __DIR__ . '/../app/models/Order.php';
 
 $routes = [
     'home' => ['HomeController', 'index'],
@@ -20,7 +22,11 @@ $routes = [
     'cart_add' => ['CartController', 'add'],
     'login' => ['AuthController', 'login'],
     'register' => ['AuthController', 'register'],
-    'logout' => ['AuthController', 'logout']
+    'logout' => ['AuthController', 'logout'],
+    'cart_update' => ['CartController', 'update'],
+    'cart_remove' => ['CartController', 'remove'],
+    'checkout' => ['OrderController', 'checkout'],
+    'orders' => ['OrderController', 'index']
 ];
 
 $page = $_GET['page'] ?? 'home';
