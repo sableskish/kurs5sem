@@ -8,3 +8,4 @@
 <p><?= e($product['description']) ?></p>
 <p>Категория: <?= e($product['category']) ?>, объём: <?= e($product['volume']) ?></p>
 <p>В наличии: <?= (int)$product['stock'] ?> шт.</p>
+<p><a class="buy-button" href="index.php?page=cart_add&amp;id=<?= (int)$product['id'] ?>">Добавить в корзину</a></p>

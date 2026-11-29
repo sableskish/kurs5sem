@@ -90,3 +90,55 @@ footer {
     text-align: center;
     padding: 20px 0;
 }
+
+.form-section {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.form-section label {
+    display: block;
+    text-align: left;
+    margin-top: 12px;
+}
+
+.form-section input {
+    width: 100%;
+    padding: 8px;
+}
+
+.form-section button {
+    margin-top: 20px;
+}
+
+.error {
+    background: #f3dede;
+    padding: 10px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.buy-button {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #f3f3f3;
+    border: 1px solid #999;
+    border-radius: 8px;
+    color: #2c2c2c;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+.table th,
+.table td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #cccccc;
+}

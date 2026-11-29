@@ -1,16 +1,26 @@
 <?php
+session_start();
+
 require __DIR__ . '/../app/core/Database.php';
 require __DIR__ . '/../app/core/helpers.php';
 require __DIR__ . '/../app/core/Controller.php';
 require __DIR__ . '/../app/models/Product.php';
+require __DIR__ . '/../app/models/User.php';
 require __DIR__ . '/../app/controllers/HomeController.php';
 require __DIR__ . '/../app/controllers/CatalogController.php';
 require __DIR__ . '/../app/controllers/ProductController.php';
+require __DIR__ . '/../app/controllers/CartController.php';
+require __DIR__ . '/../app/controllers/AuthController.php';
 
 $routes = [
     'home' => ['HomeController', 'index'],
     'catalog' => ['CatalogController', 'index'],
-    'product' => ['ProductController', 'show']
+    'product' => ['ProductController', 'show'],
+    'cart' => ['CartController', 'index'],
+    'cart_add' => ['CartController', 'add'],
+    'login' => ['AuthController', 'login'],
+    'register' => ['AuthController', 'register'],
+    'logout' => ['AuthController', 'logout']
 ];
 
 $page = $_GET['page'] ?? 'home';
