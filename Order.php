@@ -4,23 +4,34 @@ class Order
     public static function create($userId, $address, $phone, $cart)
     {
         $pdo = Database::get();
-        $stmt = $pdo->prepare('INSERT INTO orders (user_id, address, phone) VALUES (?, ?, ?)');
-        $stmt->execute([$userId, $address, $phone]);
-        $orderId = $pdo->lastInsertId();
+        $pdo->beginTransaction();
+        try {
+            $stmt = $pdo->prepare('INSERT INTO orders (user_id, address, phone) VALUES (?, ?, ?)');
+            $stmt->execute([$userId, $address, $phone]);
+            $orderId = $pdo->lastInsertId();
 
-        foreach ($cart as $productId => $quantity) {
-            $product = Product::find($productId);
             $item = $pdo->prepare('INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)');
-            $item->execute([$orderId, $productId, $quantity, $product['price']]);
-            $update = $pdo->prepare('UPDATE products SET stock = stock - ? WHERE id = ?');
-            $update->execute([$quantity, $productId]);
+            foreach ($cart as $productId => $quantity) {
+                $product = Product::find($productId);
+                if (!$product) {
+                    throw new Exception('Товар не найден');
+                }
+                if ($product['stock'] < $quantity) {
+                    throw new Exception('Недостаточно товара: ' . $product['name']);
+                }
+                $item->execute([$orderId, $productId, $quantity, $product['price']]);
+            }
+            $pdo->commit();
+            return $orderId;
+        } catch (Exception $e) {
+            $pdo->rollBack();
+            throw $e;
         }
-        return $orderId;
     }
 
     public static function forUser($userId)
     {
-        $stmt = Database::get()->prepare('SELECT o.*, SUM(i.quantity * i.price) AS total FROM orders o JOIN order_items i ON i.order_id = o.id WHERE o.user_id = ? GROUP BY o.id ORDER BY o.id DESC');
+        $stmt = Database::get()->prepare('SELECT o.*, t.total FROM orders o JOIN order_totals t ON t.order_id = o.id WHERE o.user_id = ? ORDER BY o.id DESC');
         $stmt->execute([$userId]);
         return $stmt->fetchAll();
     }

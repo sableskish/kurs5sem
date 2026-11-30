@@ -1,5 +1,6 @@
 <section>
     <h1 class="glitch">Каталог</h1>
+    <?php if ($message): ?><div class="notice"><?= e($message) ?></div><?php endif; ?>
 
     <div class="filters">
         <h3>Фильтры</h3>

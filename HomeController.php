@@ -3,7 +3,10 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $this->render('home', ['title' => 'Главная']);
+        $this->render('home', [
+            'title' => 'Главная',
+            'message' => $this->message()
+        ]);
     }
 
     public function notFound()

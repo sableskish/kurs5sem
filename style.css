@@ -2,176 +2,501 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: "Prosto One", 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
     background: #3e3838;
     color: #3d3d3d;
+    line-height: 1.6;
+    padding-bottom: 50px;
 }
 
-nav {
-    background: #efefef;
+header {
+    background: rgba(239, 239, 239, 0.9);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
     text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
     padding: 15px 0;
 }
 
-nav a {
-    color: #414141;
-    margin: 0 15px;
-}
-
-main {
-    background: #ffffff;
-    border-radius: 20px;
-    margin: 30px 5%;
-    padding: 40px;
-}
-
-h1 {
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.catalog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+.header1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 20px;
 }
 
-.perfume-card {
-    background: #e7e6e6;
-    border-radius: 12px;
-    overflow: hidden;
+.header1 a,
+.header1 button {
+    text-decoration: line-through dashed black 4px;
+    color: #414141;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+    background: none;
+    border: none;
+    font-size: 1em;
+    cursor: pointer;
 }
 
-.perfume-image {
-    background: #ffffff;
-    height: 220px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.header1 a:hover,
+.header1 button:hover {
+    color: #5a5a5a;
+    text-decoration: underline;
+}
+
+.logout-form {
+    display: inline;
+}
+
+a {
+    color: #3b2041;
+}
+
+h1 {
+    font-family: 'Rubik Glitch', system-ui;
     font-size: 3em;
-}
-
-.perfume-image img {
-    max-height: 180px;
-}
-
-.perfume-info {
-    padding: 15px;
-}
-
-.perfume-name {
-    font-weight: bold;
-}
-
-.perfume-brand {
-    color: #727272;
-    margin-bottom: 8px;
-}
-
-.perfume-price {
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.view-details {
-    display: inline-block;
-    margin-top: 10px;
-}
-
-.filters {
-    margin-bottom: 20px;
-}
-
-footer {
-    background: #d7d7d7;
     text-align: center;
-    padding: 20px 0;
+    margin: 30px 0;
+    color: #414141;
 }
 
-.form-section {
-    max-width: 500px;
-    margin: 0 auto;
+h2 {
+    font-size: 1.8em;
+    color: #2b2b2b;
+    margin: 30px 0 15px 0;
+    border-left: 3px solid #E6E6FA;
+    padding-left: 15px;
+}
+
+h3 {
+    font-size: 1.3em;
+    color: #313131;
+    margin: 20px 0 10px 0;
+}
+
+section {
+    background: rgb(255, 255, 255);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 30px;
+    margin: 5%;
+    padding: 7%;
+    position: relative;
+    z-index: 100;
+}
+
+.center {
     text-align: center;
+    margin: 20px 0;
 }
 
-.form-section label {
-    display: block;
-    text-align: left;
-    margin-top: 12px;
+.lead {
+    text-align: center;
+    font-size: 1.2em;
+    color: #5a5a5a;
 }
 
-.form-section input {
-    width: 100%;
-    padding: 8px;
-}
-
-.form-section button {
-    margin-top: 20px;
-}
-
-.error {
-    background: #f3dede;
-    padding: 10px;
+.notice {
+    background: #E6E6FA;
+    border: 1px dashed #3d3d3d;
+    border-radius: 10px;
+    padding: 12px 20px;
     margin: 15px 0;
     text-align: center;
 }
 
+.error {
+    background: #f3dede;
+    border: 1px dashed #8a3a3a;
+    color: #6b2323;
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.perfume-card {
+    background: rgb(231, 230, 230);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.perfume-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.perfume-image {
+    width: 100%;
+    height: 250px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4em;
+}
+
+.perfume-image img {
+    max-height: 200px;
+    max-width: 60%;
+}
+
+.perfume-info {
+    padding: 25px;
+}
+
+.perfume-name {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #414141;
+}
+
+.perfume-brand {
+    color: #727272;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.perfume-price {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #414141;
+    margin-bottom: 15px;
+    background: linear-gradient(120deg, #b9b9b9 0%, #727272 100%);
+    padding: 8px 15px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.perfume-description {
+    color: #5a5a5a;
+    font-size: 0.95em;
+    margin-bottom: 20px;
+    border-left: 2px solid #E6E6FA;
+    padding-left: 15px;
+}
+
+.view-details,
+.back-button,
 .buy-button {
     display: inline-block;
-    padding: 10px 25px;
-    background: #f3f3f3;
-    border: 1px solid #999;
-    border-radius: 8px;
-    color: #2c2c2c;
+    padding: 10px 20px;
+    background: rgb(243, 243, 243);
+    color: rgb(44, 44, 44);
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95em;
     cursor: pointer;
+    text-decoration: line-through dashed black 4px;
+    transition: all 0.3s ease;
+    box-shadow: inset 2px 2px 3px rgb(255 255 255 / 0.6),
+                inset -2px -2px 3px rgb(0 0 0 / 0.6);
+}
+
+.back-button {
+    margin-bottom: 20px;
+    padding: 12px 25px;
+}
+
+.buy-button {
+    padding: 15px 40px;
+    font-size: 1.1em;
     text-decoration: none;
+    margin: 10px;
+}
+
+.buy-button.small {
+    padding: 10px 20px;
+    font-size: 0.95em;
+    margin: 0;
+}
+
+.secondary-button {
+    background: transparent;
+    border: 2px dashed #b9b9b9;
+    box-shadow: none;
+}
+
+.view-details:hover,
+.back-button:hover,
+.buy-button:hover {
+    background-color: rgb(6, 4, 7);
+    color: rgb(186, 186, 186);
+    text-decoration: underline;
+}
+
+.view-details:active,
+.back-button:active,
+.buy-button:active {
+    background-color: #3b2041;
+    box-shadow: inset -2px -2px 3px rgb(255 255 255 / 0.6),
+                inset 2px 2px 3px rgb(0 0 0 / 0.6);
+}
+
+.filters {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+.filter-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+select,
+input {
+    background-color: #202020;
+    color: #E6E6FA;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+select:focus,
+input:focus {
+    background-color: #f2f2f2;
+    color: #202020;
+    outline: none;
+}
+
+input::placeholder {
+    color: #8c7a91;
+}
+
+.no-reviews {
+    background-color: #f9f9f9;
+    border: 2px dashed #ddd;
+    border-radius: 10px;
+    padding: 40px 20px;
+    margin: 30px 0;
+    color: #888;
+    font-style: italic;
+    text-align: center;
+}
+
+.perfume-header {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.perfume-image-large {
+    width: 100%;
+    height: 400px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6em;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.perfume-image-large img {
+    max-height: 330px;
+    max-width: 70%;
+}
+
+.basic-info {
+    background: rgb(231, 230, 230);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.basic-info h1 {
+    font-size: 2.4em;
+    margin-top: 0;
+}
+
+.basic-info .perfume-brand {
+    font-size: 1.4em;
+}
+
+.basic-info .perfume-price {
+    font-size: 1.8em;
+}
+
+.flex-cont {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.flex-c {
+    background-color: #E6E6FA;
+    color: #414141;
+    border: 1px dashed #3d3d3d;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-size: 0.9em;
+    text-decoration: none;
+}
+
+a.flex-c:hover {
+    background-color: #d3d3f0;
+}
+
+.buy-form {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.buy-form input[type="number"] {
+    width: 90px;
 }
 
 .table {
     width: 100%;
     border-collapse: collapse;
-    margin: 15px 0;
+    margin: 20px 0;
 }
 
 .table th,
 .table td {
     text-align: left;
-    padding: 8px;
-    border-bottom: 1px solid #cccccc;
+    padding: 12px;
+    border-bottom: 1px dashed #b9b9b9;
+}
+
+.table input[type="number"] {
+    width: 80px;
+}
+
+.muted {
+    color: #727272;
+    font-style: italic;
+    font-size: 0.9em;
+}
+
+.link-button {
+    background: none;
+    border: none;
+    color: #3b2041;
+    text-decoration: underline;
+    cursor: pointer;
 }
 
 .total {
     text-align: right;
-    font-size: 1.4em;
+    font-size: 1.6em;
     font-weight: bold;
-    margin: 15px 0;
+    color: #414141;
+    margin: 20px 0;
 }
 
-.table input[type="number"] {
-    width: 70px;
+.buy-section {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px dashed #b9b9b9;
+}
+
+.form-section {
+    max-width: 600px;
+    margin: 5% auto;
+    padding: 5%;
+    text-align: center;
+}
+
+.form-section h1 {
+    font-size: 2.4em;
+    margin-top: 0;
+}
+
+.form-section label {
+    display: block;
+    text-align: left;
+    margin: 15px 0 5px 0;
+    color: #727272;
+}
+
+.form-section input {
+    width: 100%;
+}
+
+.form-section button {
+    margin-top: 25px;
+}
+
+.form-section p {
+    margin-top: 20px;
 }
 
 .spec-card {
-    background: #e7e6e6;
-    padding: 15px;
+    background: rgb(231, 230, 230);
+    padding: 20px;
     border-radius: 10px;
-    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #E6E6FA;
+    margin-bottom: 25px;
+}
+
+.spec-card h3 {
+    margin-top: 0;
 }
 
 .spec-item {
-    margin-bottom: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed #b9b9b9;
+}
+
+.spec-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
 }
 
 .spec-label {
     font-weight: bold;
     color: #727272;
+    font-size: 0.95em;
 }
 
-.no-reviews {
+.spec-value {
+    color: #414141;
+    font-size: 1.05em;
+}
+
+footer {
+    background: rgba(215, 215, 215, 0.9);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
     text-align: center;
-    padding: 30px;
-    color: #888888;
+    padding: 30px 0;
+    margin-top: 50px;
+    position: relative;
+    z-index: 100;
+}
+
+footer address {
+    margin: 10px 0;
+}
+
+.contact {
+    text-align: right;
+    padding-right: 5%;
 }

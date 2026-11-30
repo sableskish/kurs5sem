@@ -2,6 +2,7 @@
     <h1 class="glitch">Регистрация</h1>
     <?php if ($error): ?><div class="error"><?= e($error) ?></div><?php endif; ?>
     <form method="post" action="index.php?page=register">
+        <input type="hidden" name="token" value="<?= e($token) ?>">
         <label for="name">Имя:</label>
         <input type="text" id="name" name="name" value="<?= e($name) ?>" placeholder="Введите имя" maxlength="50" required>
         <label for="email">Почта:</label>

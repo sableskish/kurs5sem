@@ -10,7 +10,8 @@ class CatalogController extends Controller
             'categories' => Product::categories(),
             'products' => Product::all($categoryId, $search),
             'categoryId' => $categoryId,
-            'search' => $search
+            'search' => $search,
+            'message' => $this->message()
         ]);
     }
 }

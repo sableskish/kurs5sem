@@ -9,6 +9,10 @@ class ProductController extends Controller
             $this->render('not_found', ['title' => 'Товар не найден']);
             return;
         }
-        $this->render('product', ['title' => $product['name'], 'product' => $product]);
+        $this->render('product', [
+            'title' => $product['name'],
+            'product' => $product,
+            'message' => $this->message()
+        ]);
     }
 }
