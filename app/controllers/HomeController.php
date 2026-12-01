@@ -5,6 +5,8 @@ class HomeController extends Controller
     {
         $this->render('home', [
             'title' => 'Главная',
+            'categories' => Product::categories(),
+            'products' => Product::latest(4),
             'message' => $this->message()
         ]);
     }

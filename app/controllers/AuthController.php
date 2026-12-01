@@ -34,8 +34,8 @@ class AuthController extends Controller
             $name = trim($_POST['name'] ?? '');
             $email = trim($_POST['email'] ?? '');
             $password = $_POST['password'] ?? '';
-            if ($name === '') {
-                $error = 'Введите имя';
+            if ($name === '' || strlen($name) > 100) {
+                $error = 'Введите имя (до 50 символов)';
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $error = 'Введите корректную почту';
             } elseif (strlen($password) < 6) {

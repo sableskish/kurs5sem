@@ -31,4 +31,12 @@ class Product
     {
         return Database::get()->query('SELECT * FROM categories ORDER BY id')->fetchAll();
     }
+
+    public static function latest($count)
+    {
+        $stmt = Database::get()->prepare('SELECT * FROM products ORDER BY id DESC LIMIT ?');
+        $stmt->bindValue(1, $count, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
 }
