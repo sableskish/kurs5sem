@@ -516,6 +516,32 @@ footer address {
     padding-right: 5%;
 }
 
+.stock-tag {
+    display: inline-block;
+    font-size: 0.8em;
+    padding: 3px 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    border: 1px dashed #3d3d3d;
+}
+
+.stock-tag.low {
+    background: #E6E6FA;
+}
+
+.stock-tag.out {
+    background: #f3dede;
+}
+
+.form-section input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+.filter-group input[type="number"] {
+    width: 120px;
+}
+
 @media (max-width: 768px) {
     section {
         margin: 3%;

@@ -8,3 +8,11 @@ function money($sum)
 {
     return number_format($sum, 0, '', ' ') . ' ₽';
 }
+
+function productImage($name)
+{
+    if ($name && is_file(__DIR__ . '/../../public/img/' . $name)) {
+        return 'img/' . $name;
+    }
+    return null;
+}

@@ -17,7 +17,7 @@ class User
 
     public static function find($id)
     {
-        $stmt = Database::get()->prepare('SELECT id, name, email FROM users WHERE id = ?');
+        $stmt = Database::get()->prepare('SELECT id, name, email, bonus FROM users WHERE id = ?');
         $stmt->execute([$id]);
         return $stmt->fetch();
     }

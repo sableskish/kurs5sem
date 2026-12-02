@@ -21,6 +21,7 @@
             <a href="index.php?page=catalog">Каталог</a>
             <a href="index.php?page=cart">Корзина (<?= (int)$cartCount ?>)</a>
             <?php if ($currentUser): ?>
+                <a href="index.php?page=favorites">Избранное</a>
                 <a href="index.php?page=orders">Мои заказы</a>
                 <form method="post" action="index.php?page=logout" class="logout-form">
                     <input type="hidden" name="token" value="<?= e($token) ?>">

@@ -13,6 +13,14 @@
                 <?php endforeach; ?>
             </select>
             <input type="text" name="q" value="<?= e($search) ?>" placeholder="Поиск по названию или бренду">
+            <select name="sort">
+                <option value="">Сортировка</option>
+                <option value="price_asc" <?= $sort == 'price_asc' ? 'selected' : '' ?>>Сначала дешёвые</option>
+                <option value="price_desc" <?= $sort == 'price_desc' ? 'selected' : '' ?>>Сначала дорогие</option>
+                <option value="name" <?= $sort == 'name' ? 'selected' : '' ?>>По названию</option>
+            </select>
+            <input type="number" name="price_from" value="<?= $priceFrom > 0 ? (int)$priceFrom : '' ?>" placeholder="Цена от" min="0">
+            <input type="number" name="price_to" value="<?= $priceTo > 0 ? (int)$priceTo : '' ?>" placeholder="Цена до" min="0">
             <button type="submit" class="buy-button small">Найти</button>
         </form>
     </div>
@@ -21,7 +29,7 @@
         <div class="no-reviews">Ничего не найдено</div>
     <?php else: ?>
         <div class="catalog-grid">
-            <?php foreach ($products as $product): ?>
+            <?php foreach ($products as $card): ?>
                 <?php require __DIR__ . '/product_card.php'; ?>
             <?php endforeach; ?>
         </div>

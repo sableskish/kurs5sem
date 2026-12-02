@@ -11,6 +11,9 @@ class OrderController extends Controller
         $error = '';
         $address = '';
         $phone = '';
+        $total = Order::total($cart);
+        $balance = $this->currentUser()['bonus'];
+        $maxBonus = Order::maxBonus($total, $balance);
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->checkPost();
             $address = trim($_POST['address'] ?? '');
@@ -21,7 +24,7 @@ class OrderController extends Controller
                 $error = 'Введите корректный телефон';
             } else {
                 try {
-                    $orderId = Order::create($_SESSION['user_id'], $address, $phone, $cart);
+                    $orderId = Order::create($_SESSION['user_id'], $address, $phone, $cart, isset($_POST['use_bonus']));
                     $_SESSION['cart'] = [];
                     $_SESSION['message'] = 'Заказ №' . $orderId . ' оформлен';
                     $this->redirect('orders');
@@ -35,7 +38,10 @@ class OrderController extends Controller
             'title' => 'Оформление заказа',
             'error' => $error,
             'address' => $address,
-            'phone' => $phone
+            'phone' => $phone,
+            'total' => $total,
+            'balance' => $balance,
+            'maxBonus' => $maxBonus
         ]);
     }
 

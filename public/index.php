@@ -7,12 +7,14 @@ require __DIR__ . '/../app/core/Controller.php';
 require __DIR__ . '/../app/models/Product.php';
 require __DIR__ . '/../app/models/User.php';
 require __DIR__ . '/../app/models/Order.php';
+require __DIR__ . '/../app/models/Favorite.php';
 require __DIR__ . '/../app/controllers/HomeController.php';
 require __DIR__ . '/../app/controllers/CatalogController.php';
 require __DIR__ . '/../app/controllers/ProductController.php';
 require __DIR__ . '/../app/controllers/CartController.php';
 require __DIR__ . '/../app/controllers/AuthController.php';
 require __DIR__ . '/../app/controllers/OrderController.php';
+require __DIR__ . '/../app/controllers/FavoriteController.php';
 
 $routes = [
     'home' => ['HomeController', 'index'],
@@ -26,7 +28,9 @@ $routes = [
     'register' => ['AuthController', 'register'],
     'logout' => ['AuthController', 'logout'],
     'checkout' => ['OrderController', 'checkout'],
-    'orders' => ['OrderController', 'index']
+    'orders' => ['OrderController', 'index'],
+    'favorites' => ['FavoriteController', 'index'],
+    'favorite_toggle' => ['FavoriteController', 'toggle']
 ];
 
 $page = $_GET['page'] ?? 'home';

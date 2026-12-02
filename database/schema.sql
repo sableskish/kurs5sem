@@ -1,6 +1,7 @@
 PRAGMA foreign_keys = ON;
 
 DROP VIEW IF EXISTS order_totals;
+DROP TABLE IF EXISTS favorites;
 DROP TABLE IF EXISTS order_items;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS products;
@@ -12,6 +13,7 @@ CREATE TABLE users (
     name TEXT NOT NULL,
     email TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
+    bonus INTEGER NOT NULL DEFAULT 0 CHECK (bonus >= 0),
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -33,11 +35,22 @@ CREATE TABLE products (
     FOREIGN KEY (category_id) REFERENCES categories(id)
 );
 
+CREATE TABLE favorites (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
+    UNIQUE (user_id, product_id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
 CREATE TABLE orders (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
     address TEXT NOT NULL,
     phone TEXT NOT NULL,
+    bonus_used INTEGER NOT NULL DEFAULT 0 CHECK (bonus_used >= 0),
+    bonus_earned INTEGER NOT NULL DEFAULT 0 CHECK (bonus_earned >= 0),
     status TEXT NOT NULL DEFAULT 'Новый',
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id)

@@ -24,8 +24,16 @@
                 <?php endforeach; ?>
             </div>
             <div class="spec-item">
-                <div class="spec-label">Итого</div>
+                <div class="spec-label">Сумма заказа</div>
                 <div class="spec-value"><?= money($order['total']) ?></div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Баллы</div>
+                <div class="spec-value">Списано: <?= (int)$order['bonus_used'] ?>, начислено: <?= (int)$order['bonus_earned'] ?></div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">К оплате</div>
+                <div class="spec-value"><?= money($order['payable']) ?></div>
             </div>
         </div>
     <?php endforeach; ?>

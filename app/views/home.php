@@ -12,7 +12,7 @@
 
     <h2>Новинки</h2>
     <div class="catalog-grid">
-        <?php foreach ($products as $product): ?>
+        <?php foreach ($products as $card): ?>
             <?php require __DIR__ . '/product_card.php'; ?>
         <?php endforeach; ?>
     </div>
